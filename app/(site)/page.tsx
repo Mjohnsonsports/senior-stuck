@@ -47,6 +47,7 @@ const INTRO_VIDEO_URL =
 export default function Home() {
   const leadMagnetUrl = '/SeniorsStuckFREEGUIDE.pdf%20(2)%20(1).pdf';
   const leadOptMagnetUrl = '/Book New for Mark_merged.pdf';
+  const [isBookModalOpen, setIsBookModalOpen] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -563,143 +564,217 @@ export default function Home() {
       <header className="relative z-40">
         <MainNav />
 
-        <div className="container mx-auto px-3 pt-16 pb-4 sm:px-4 sm:pt-4 sm:pb-6 mt-32">
-        <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="flex min-w-0 flex-col items-center text-center">
-            <div className="w-full min-w-0">
+
+        <div className="mt-28 bg-[#552078] px-4 py-10 text-white sm:py-14 lg:py-16">
+          <div className="container mx-auto max-w-7xl">
+
+            {/* Introduction */}
+            <div className="mx-auto mb-8 max-w-4xl text-center sm:mb-10">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-purple-200 sm:text-base">
+                Who Is Dr. Mark Johnson?
+              </p>
+
+              <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+                What Is Seniors Stuck?
+              </h1>
+
+              <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-purple-100 sm:text-lg lg:text-xl">
+                I help online entrepreneurs of all ages, especially
+                those 50+, get <strong className="text-white">UNSTUCK! </strong>
+                Get the MOJO of building your business.
+              </p>
+
+              <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-purple-100 sm:text-base lg:text-lg">
+                No more tech overwhelm, no YouTube gurus B.S.,
+                no endless courses, templates, or hours of videos.
+                Stop jumping from one guru to the next.
+                Let's use my 30+ years of building online
+                to bring clarity to your business!
+              </p>
+
+              <p className="mt-5 text-lg font-bold sm:text-xl">
+                Mark Johnson, PhD, Mentor, Author
+              </p>
+            </div>
+
+            {/* Main Image - Replace after downloading client's JPG */}
+            <div className="mx-auto w-full max-w-4xl">
               <Image
                 src="/picture.png"
-                alt="SENIORS STUCK"
-                width={800}
+                alt="Dr. Mark Johnson - Seniors Stuck"
+                width={1200}
                 height={800}
-                sizes="(max-width: 1024px) 95vw, 45vw"
-                className="mx-auto h-auto w-full max-w-[min(100%,700px)] object-contain"
+                sizes="(max-width: 768px) 95vw, 900px"
+                className="mx-auto h-auto w-full rounded-2xl object-contain shadow-2xl"
                 priority
               />
             </div>
-            <div className="mt-4 space-y-2 text-purple-700 sm:mt-5">
-              <p className="max-w-2xl text-balance text-xl font-bold leading-tight sm:text-2xl lg:text-[2rem]">
-                For the millions who are &quot;Stuck&quot; as you seek online and home business work online - We have your solutions here at SeniorsStuck.com
-              </p>
-              <p className="text-2xl font-bold leading-tight sm:text-3xl lg:text-[2.5rem]">
-                Welcome Home
-              </p>
-              <p className="text-lg font-bold leading-tight sm:text-2xl lg:text-[2rem]">
-                Mark Johnson, PhD, Mentor, CEO
-              </p>
-            </div>
-          </div>
 
-          <div className="flex min-w-0 flex-col items-center text-center">
-            <div className="w-full min-w-0">
+            {/* Book CTA */}
+            <div className="mt-8 text-center sm:mt-10">
+              <button
+                type="button"
+                onClick={() => setIsBookModalOpen(true)}
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl
+  bg-yellow-400 px-7 py-4 text-base font-extrabold
+  text-purple-950 shadow-lg transition-all duration-300
+  hover:scale-105 hover:bg-yellow-300
+  sm:px-10 sm:py-5 sm:text-lg "
+              >
+                Click for "My Laptop Legacy" Book Details
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </header>
+
+      {isBookModalOpen && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center
+    overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setIsBookModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="book-modal-title"
+            className="relative my-auto w-full max-w-xl rounded-2xl
+      bg-white p-5 shadow-2xl sm:p-7 cur"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close button */}
+            <button
+              type="button"
+              onClick={() => setIsBookModalOpen(false)}
+              aria-label="Close popup"
+              className="absolute right-4 top-4 rounded-full
+        bg-purple-100 px-3 py-1 text-2xl font-bold cursor-pointer
+        text-purple-800 hover:bg-purple-200"
+            >
+              &times;
+            </button>
+
+            <h2
+              id="book-modal-title"
+              className="mb-2 pr-8 text-2xl font-extrabold text-purple-900"
+            >
+              My Laptop Legacy
+            </h2>
+
+            <p className="mb-6 text-sm text-gray-600">
+              Enter your details to get your digital book copy.
+            </p>
+            <div className="mb-5 flex justify-center">
               <Image
-                src="/image (19).png"
-                alt="Senior Stuck proven online business strategies for 55 plus"
+                src="/image%20(19).png"
+                alt="Seniors Stuck - My Laptop Legacy Book"
                 width={900}
                 height={700}
-                sizes="(max-width: 1024px) 95vw, 45vw"
-                className="mx-auto h-auto w-full max-w-[min(100%,700px)] object-contain"
-                priority
+                sizes="(max-width: 640px) 90vw, 500px"
+                className="h-auto max-h-96 w-full rounded-xl object-contain"
               />
             </div>
-            <div className="mt-4 w-full max-w-2xl space-y-4 rounded-2xl border-2 border-purple-200 bg-white p-4 text-left shadow-lg sm:mt-5 sm:p-6">
-              <form onSubmit={handleHeroOptInSubmit} noValidate className="space-y-4">
-                {heroOptInErrors.submit && (
-                  <div className="rounded-lg border-2 border-red-400/50 bg-red-500/10 p-4 text-sm font-bold text-red-700">
-                    {heroOptInErrors.submit}
-                  </div>
-                )}
 
-                {isHeroOptInSuccess && (
-                  <div className="rounded-lg border-2 border-green-400/50 bg-green-500/10 p-4 text-sm font-bold text-green-700">
-                    Thanks — your free digital copy is on the way now.
-                  </div>
-                )}
-
-                <div>
-                  <label htmlFor="hero-full-name" className="mb-2 block text-sm font-bold text-purple-900">
-                    Full Name <span className="text-amber-900">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="hero-full-name"
-                    name="fullName"
-                    value={heroOptInFormData.fullName}
-                    onChange={handleHeroOptInChange}
-                    placeholder="Enter your full name"
-                    disabled={isHeroOptInLoading}
-                    className={`w-full rounded-lg border-2 bg-white px-4 py-3 text-sm font-semibold text-black placeholder:text-purple-400 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/60 sm:text-base ${
-                      heroOptInErrors.fullName ? 'border-red-400/60' : 'border-purple-200'
-                    }`}
-                  />
-                  {heroOptInErrors.fullName && (
-                    <p className="mt-1 text-xs font-bold text-red-600">{heroOptInErrors.fullName}</p>
-                  )}
+            {/* EXISTING FORM */}
+            <form
+              onSubmit={handleHeroOptInSubmit}
+              noValidate
+              className="space-y-4"
+            >
+              {heroOptInErrors.submit && (
+                <div className="rounded-lg border border-red-400
+          bg-red-50 p-3 text-sm font-bold text-red-700">
+                  {heroOptInErrors.submit}
                 </div>
+              )}
 
-                <div>
-                  <label htmlFor="hero-email" className="mb-2 block text-sm font-bold text-purple-900">
-                    Best Email <span className="text-amber-900">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="hero-email"
-                    name="email"
-                    value={heroOptInFormData.email}
-                    onChange={handleHeroOptInChange}
-                    placeholder="your@email.com"
-                    disabled={isHeroOptInLoading}
-                    className={`w-full rounded-lg border-2 bg-white px-4 py-3 text-sm font-semibold text-black placeholder:text-purple-400 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/60 sm:text-base ${
-                      heroOptInErrors.email ? 'border-red-400/60' : 'border-purple-200'
-                    }`}
-                  />
-                  {heroOptInErrors.email && (
-                    <p className="mt-1 text-xs font-bold text-red-600">{heroOptInErrors.email}</p>
-                  )}
+              {isHeroOptInSuccess && (
+                <div className="rounded-lg border border-green-400
+          bg-green-50 p-3 text-sm font-bold text-green-700">
+                  Thanks — your free digital copy is on the way now.
                 </div>
+              )}
 
-                <div>
-                  <label htmlFor="hero-phone" className="mb-2 block text-sm font-bold text-purple-900">
-                    Cell Phone# <span className="text-slate-500">(Optional)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="hero-phone"
-                    name="phone"
-                    value={heroOptInFormData.phone}
-                    onChange={handleHeroOptInChange}
-                    placeholder="Enter your cell phone number"
-                    disabled={isHeroOptInLoading}
-                    className="w-full rounded-lg border-2 border-purple-200 bg-white px-4 py-3 text-sm font-semibold text-black placeholder:text-purple-400 focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/60 sm:text-base"
-                  />
-                </div>
-
-                <button
-                  type="submit"
+              <div>
+                <label htmlFor="hero-full-name"
+                  className="mb-2 block text-sm font-bold text-purple-900">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  id="hero-full-name"
+                  name="fullName"
+                  value={heroOptInFormData.fullName}
+                  onChange={handleHeroOptInChange}
+                  placeholder="Enter your full name"
                   disabled={isHeroOptInLoading}
-                  className="w-full rounded-xl bg-purple-700 px-5 py-4 text-center text-sm font-bold leading-tight text-white transition-colors hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
-                >
-                  {isHeroOptInLoading
-                    ? 'Submitting...'
-                    : 'Click For Free Digital EBook Copy of "MY Laptop Legacy"'}
-                </button>
-              </form>
-
-              <div className="space-y-3 border-t border-purple-200 pt-4 text-center text-purple-700">
-                <p className="text-base font-bold leading-tight sm:text-lg">
-                  Instant download of this Free Digital copy - TODAY!
-                </p>
-                <p className="text-sm font-bold leading-relaxed sm:text-base">
-                  Let&apos;s get this Book to 1 Million Entrepreneurs ASAP! Put in names, emails of any Entrepreneurs
-                  you know today - Help us get to 1 Million Readers! (All Ages) Great Holiday Gift - Birthday Gift -
-                  Seniors - Grandma - Grandpa
-                </p>
+                  className="w-full rounded-lg border-2 border-purple-200
+            px-4 py-3 text-black focus:border-purple-600"
+                />
+                {heroOptInErrors.fullName && (
+                  <p className="mt-1 text-xs text-red-600">
+                    {heroOptInErrors.fullName}
+                  </p>
+                )}
               </div>
-            </div>
+
+              <div>
+                <label htmlFor="hero-email"
+                  className="mb-2 block text-sm font-bold text-purple-900">
+                  Best Email *
+                </label>
+                <input
+                  type="email"
+                  id="hero-email"
+                  name="email"
+                  value={heroOptInFormData.email}
+                  onChange={handleHeroOptInChange}
+                  placeholder="your@email.com"
+                  disabled={isHeroOptInLoading}
+                  className="w-full rounded-lg border-2 border-purple-200
+            px-4 py-3 text-black focus:border-purple-600"
+                />
+                {heroOptInErrors.email && (
+                  <p className="mt-1 text-xs text-red-600">
+                    {heroOptInErrors.email}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="hero-phone"
+                  className="mb-2 block text-sm font-bold text-purple-900">
+                  Cell Phone (Optional)
+                </label>
+                <input
+                  type="tel"
+                  id="hero-phone"
+                  name="phone"
+                  value={heroOptInFormData.phone}
+                  onChange={handleHeroOptInChange}
+                  placeholder="Enter your cell phone number"
+                  disabled={isHeroOptInLoading}
+                  className="w-full rounded-lg border-2 border-purple-200
+            px-4 py-3 text-black focus:border-purple-600"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isHeroOptInLoading}
+                className="w-full cursor-pointer rounded-xl bg-purple-700 px-5 py-4
+          font-bold text-white hover:bg-purple-800
+          disabled:opacity-50"
+              >
+                {isHeroOptInLoading ? "Submitting..." : "Submit"}
+              </button>
+            </form>
           </div>
         </div>
-        </div>
-      </header>
+      )}
+
 
       {/* Hero — value prop, CTAs, lead magnet */}
       <section
@@ -820,7 +895,7 @@ export default function Home() {
                   </video>
                 </div>
                 <p className="mt-4 text-base font-bold text-black sm:text-lg">
-                Seniors "Stuck" Welcome from Dr. Mark Johnson
+                  Seniors "Stuck" Welcome from Dr. Mark Johnson
                 </p>
               </div>
 
@@ -841,8 +916,8 @@ export default function Home() {
                     className="h-auto w-full rounded-2xl border-2 border-purple-300/30 bg-white shadow-[8px_8px_0_0_rgba(88,28,135,0.25)]"
                   />
                 </a>
-               
-             
+
+
               </div>
             </div>
           </div>
@@ -879,19 +954,19 @@ export default function Home() {
       <section className="px-3 pb-6 sm:px-6 sm:pb-8 pt-4" aria-label="3 pack bundle">
         <div className="container mx-auto max-w-7xl">
           <div className="flex min-w-0 max-w-full flex-col items-center gap-3 text-center">
-          <div className="overflow-hidden rounded-2xl border-2 border-purple-300/30 bg-black shadow-[12px_12px_0_0_rgba(88,28,135,0.45)]">
-                  <video
-                    className="aspect-square w-full object-contain"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    title="What is Seniors Stuck?"
-                  >
-                    <source src='/2026SeniorsStuckNo1 (1) (1).mp4' type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-                <h4 className='text-2xl font-semibold mt-4'>Get Your FREE COURSE - WelcomeVideo - "Aha Moments" For You!</h4>
+            <div className="overflow-hidden rounded-2xl border-2 border-purple-300/30 bg-black shadow-[12px_12px_0_0_rgba(88,28,135,0.45)]">
+              <video
+                className="aspect-square w-full object-contain"
+                controls
+                playsInline
+                preload="metadata"
+                title="What is Seniors Stuck?"
+              >
+                <source src='/2026SeniorsStuckNo1 (1) (1).mp4' type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <h4 className='text-2xl font-semibold mt-4'>Get Your FREE COURSE - WelcomeVideo - "Aha Moments" For You!</h4>
 
             <Image
               src="/header/image (27).png"
@@ -902,7 +977,7 @@ export default function Home() {
               className="mx-auto h-auto w-full max-w-[min(100%,320px)] object-contain sm:max-w-[380px] md:max-w-[420px]"
               priority
             />
-             
+
 
             <Link
               href="/#three-pack-bundle"
@@ -916,7 +991,7 @@ export default function Home() {
 
       <HomePricingSection onCheckout={handleCheckout} checkoutLoading={checkoutLoading} />
 
-     
+
 
       {/* About Us Section — copy unchanged; spacing & type scale tuned */}
       <section
@@ -1192,8 +1267,8 @@ export default function Home() {
             <form onSubmit={handleAuth} className="space-y-4">
               {authError && (
                 <div className={`border-2 rounded-lg p-4 text-sm ${authError.includes('successfully') || authError.includes('created') || authError.includes('Account created')
-                    ? 'bg-green-500/20 border-green-400/50 text-green-300'
-                    : 'bg-red-500/20 border-red-400/50 text-red-300'
+                  ? 'bg-green-500/20 border-green-400/50 text-green-300'
+                  : 'bg-red-500/20 border-red-400/50 text-red-300'
                   }`}>
                   {authError}
                 </div>
