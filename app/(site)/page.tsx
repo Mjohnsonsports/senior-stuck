@@ -561,11 +561,26 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white">
 
+
       <header className="relative z-40">
         <MainNav />
 
+        {/* Top Content Section */}
+        <div className="relative mt-28 bg-[#552078] px-4 py-10 text-white sm:py-14 lg:py-16">
 
-        <div className="mt-28 bg-[#552078] px-4 py-10 text-white sm:py-14 lg:py-16">
+          {/* Top Right CTA Button */}
+          <a
+            href="https://mjohnsonsports.systeme.io/my-laptop-legacy-11"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute right-4 top-4 inline-flex items-center justify-center
+      rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-bold
+      text-purple-950 shadow-lg transition hover:bg-yellow-300
+      sm:right-8 sm:top-6 sm:px-6 sm:py-3"
+          >
+            Get My Book
+          </a>
+
           <div className="container mx-auto max-w-7xl">
 
             {/* Introduction */}
@@ -580,8 +595,8 @@ export default function Home() {
 
               <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-purple-100 sm:text-lg lg:text-xl">
                 I help online entrepreneurs of all ages, especially
-                those 50+, get <strong className="text-white">UNSTUCK! </strong>
-                Get the MOJO of building your business.
+                those 50+, get <strong className="text-white">UNSTUCK!</strong>
+                {" "}Get the MOJO of building your business.
               </p>
 
               <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-purple-100 sm:text-base lg:text-lg">
@@ -597,10 +612,10 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Main Image - Replace after downloading client's JPG */}
+            {/* Main Image */}
             <div className="mx-auto w-full max-w-4xl">
               <Image
-                src="/picture.png"
+                src="/header-center-img.png"
                 alt="Dr. Mark Johnson - Seniors Stuck"
                 width={1200}
                 height={800}
@@ -610,25 +625,26 @@ export default function Home() {
               />
             </div>
 
-            {/* Book CTA */}
+            {/* Book CTA - Correct Funnel URL */}
             <div className="mt-8 text-center sm:mt-10">
-              <button
-                type="button"
-                onClick={() => setIsBookModalOpen(true)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl
-  bg-yellow-400 px-7 py-4 text-base font-extrabold
-  text-purple-950 shadow-lg transition-all duration-300
-  hover:scale-105 hover:bg-yellow-300
-  sm:px-10 sm:py-5 sm:text-lg "
+              <a
+                href="https://mjohnsonsports.systeme.io/my-laptop-legacy-11"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-xl
+          bg-yellow-400 px-7 py-4 text-base font-extrabold
+          text-purple-950 shadow-lg transition-all duration-300
+          hover:scale-105 hover:bg-yellow-300
+          sm:px-10 sm:py-5 sm:text-lg"
               >
-                Click for "My Laptop Legacy" Book Details
-              </button>
+                Click for details - "My Laptop Legacy" Book
+              </a>
             </div>
 
           </div>
         </div>
-
       </header>
+
 
       {isBookModalOpen && (
         <div
