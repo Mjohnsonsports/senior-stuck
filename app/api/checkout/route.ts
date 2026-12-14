@@ -24,12 +24,8 @@ const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
   'freelancer-detector-kit': () =>
     process.env.STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT ||
     process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT,
-  bundle: () =>
-    process.env.STRIPE_PRODUCT_7_EBOOKS_BUNDLE ||
-    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
-  '7-ebooks-bundle': () =>
-    process.env.STRIPE_PRODUCT_7_EBOOKS_BUNDLE ||
-    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
+  bundle: () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
+  '7-ebooks-bundle': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
   'newsletter-monthly': () =>
     process.env.STRIPE_MONTHLY_PRICE_ID ||
     process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
