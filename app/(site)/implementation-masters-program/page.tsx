@@ -3,10 +3,19 @@
 import { useEffect, useState } from 'react';
 import MainNav from '@/components/MainNav';
 
+const IMPLEMENTATION_MASTERS_PRICE_ID =
+  process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS ||
+  'MISSING_PRICE_ID';
+
 export default function ImplementationMastersProgramPage() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   const handleCheckout = () => {
+    if (!IMPLEMENTATION_MASTERS_PRICE_ID || IMPLEMENTATION_MASTERS_PRICE_ID === 'MISSING_PRICE_ID') {
+      alert('Checkout is not configured yet. Please try again later.');
+      return;
+    }
+
     setCheckoutLoading(true);
     window.location.href = '/checkout?product=implementation-masters-program';
   };

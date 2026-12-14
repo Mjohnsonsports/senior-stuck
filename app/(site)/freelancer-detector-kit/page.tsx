@@ -3,10 +3,19 @@
 import { useState } from 'react';
 import MainNav from '@/components/MainNav';
 
+const FREELANCER_DETECTOR_PRICE_ID =
+  process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT ||
+  'MISSING_PRICE_ID';
+
 export default function FreelancerDetectorKitPage() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   const handleCheckout = () => {
+    if (!FREELANCER_DETECTOR_PRICE_ID || FREELANCER_DETECTOR_PRICE_ID === 'MISSING_PRICE_ID') {
+      alert('Checkout is not configured yet. Please try again later.');
+      return;
+    }
+
     setCheckoutLoading(true);
     window.location.href = '/checkout?product=freelancer-detector-kit';
   };

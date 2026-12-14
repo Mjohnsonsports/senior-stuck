@@ -13,13 +13,6 @@ type ProductConfig = {
   priceId?: string;
 };
 
-const BUNDLE_PRODUCT: ProductConfig = {
-  title: '7 EBooks Bundle',
-  description: 'Get 7 essential guides and digital e-books for seniors starting online today.',
-  image: '/ZZZZ7.77_ (1) (2).png',
-  priceLabel: '$7.77 Today',
-};
-
 const PRODUCTS: Record<string, ProductConfig> = {
   'newsletter-monthly': {
     title: 'Monthly Plan - Newsletter',
@@ -53,8 +46,13 @@ const PRODUCTS: Record<string, ProductConfig> = {
     image: '/image/freelancer.png',
     priceLabel: '$17',
   },
-  bundle: BUNDLE_PRODUCT,
-  '7-ebooks-bundle': BUNDLE_PRODUCT,
+  // Supports both ?product=bundle and ?product=7-ebooks-bundle (aliased below)
+  'bundle': {
+    title: '7 EBooks Bundle',
+    description: 'Get 7 essential guides and digital e-books for seniors starting online today.',
+    image: '/ZZZZ7.77_ (1) (2).png',
+    priceLabel: '$7.77 Today',
+  },
 };
 
 function CheckoutContent() {
@@ -62,7 +60,15 @@ function CheckoutContent() {
   const [isLoading, setIsLoading] = useState(false);
 
   const productKey = searchParams.get('product') || '';
-  const product = useMemo(() => PRODUCTS[productKey], [productKey]);
+  const resolvedProductKey =
+    productKey === '7-ebooks-bundle' ? 'bundle' : productKey;
+  const product = useMemo(
+    () =>
+      Object.hasOwn(PRODUCTS, resolvedProductKey)
+        ? PRODUCTS[resolvedProductKey]
+        : undefined,
+    [resolvedProductKey]
+  );
 
   const handleCheckout = async () => {
     if (!product || ('priceId' in product && !product.priceId)) {
