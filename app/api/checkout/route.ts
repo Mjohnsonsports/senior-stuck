@@ -15,23 +15,15 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 });
 
 const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
-  'enough-is-enough': () =>
-    process.env.STRIPE_PRODUCT_ENOUGH_IS_ENOUGH ||
-    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH,
+  'enough-is-enough': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH,
   'implementation-masters-program': () =>
-    process.env.STRIPE_PRODUCT_IMPLEMENTATION_MASTERS ||
     process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS,
   'freelancer-detector-kit': () =>
-    process.env.STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT ||
     process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT,
   bundle: () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
   '7-ebooks-bundle': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
-  'newsletter-monthly': () =>
-    process.env.STRIPE_MONTHLY_PRICE_ID ||
-    process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
-  'newsletter-yearly': () =>
-    process.env.STRIPE_YEARLY_PRICE_ID ||
-    process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID,
+  'newsletter-monthly': () => process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
+  'newsletter-yearly': () => process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID,
 };
 
 export async function POST(request: NextRequest) {
