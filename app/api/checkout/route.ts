@@ -14,14 +14,47 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: '2026-01-28.clover',
 });
 
+const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
+  'enough-is-enough': () =>
+    process.env.STRIPE_PRODUCT_ENOUGH_IS_ENOUGH ||
+    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH,
+  'implementation-masters-program': () =>
+    process.env.STRIPE_PRODUCT_IMPLEMENTATION_MASTERS ||
+    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS,
+  'freelancer-detector-kit': () =>
+    process.env.STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT ||
+    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT,
+  bundle: () =>
+    process.env.STRIPE_PRODUCT_7_EBOOKS_BUNDLE ||
+    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
+  '7-ebooks-bundle': () =>
+    process.env.STRIPE_PRODUCT_7_EBOOKS_BUNDLE ||
+    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
+  'newsletter-monthly': () =>
+    process.env.STRIPE_MONTHLY_PRICE_ID ||
+    process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
+  'newsletter-yearly': () =>
+    process.env.STRIPE_YEARLY_PRICE_ID ||
+    process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID,
+};
+
 export async function POST(request: NextRequest) {
   try {
     const body: CheckoutRequest = await request.json();
-    const { email, priceId } = body;
+    const { email, priceId: clientPriceId, productKey } = body;
+
+    const isKnownProductKey = Boolean(productKey && productKey in PRODUCT_PRICE_ENV_MAP);
+    const priceId = isKnownProductKey
+      ? PRODUCT_PRICE_ENV_MAP[productKey!]?.()
+      : clientPriceId;
 
     if (!priceId) {
       return NextResponse.json(
-        { error: 'Missing required field: priceId' },
+        {
+          error: isKnownProductKey
+            ? `Price ID not configured for product: ${productKey}`
+            : 'Missing required field: priceId',
+        },
         { status: 400 }
       );
     }

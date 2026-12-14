@@ -11,7 +11,8 @@ export interface UserDocument {
 }
 
 export interface CheckoutRequest {
-  priceId: string;
+  priceId?: string;
+  productKey?: string;
   // Optional: kept for backwards compatibility with older flows.
   userId?: string; // Supabase user ID
   email?: string;

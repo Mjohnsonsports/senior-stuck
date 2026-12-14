@@ -10,7 +10,7 @@ type ProductConfig = {
   description: string;
   image: string;
   priceLabel: string;
-  priceId: string;
+  priceId?: string;
 };
 
 const BUNDLE_PRODUCT: ProductConfig = {
@@ -18,7 +18,6 @@ const BUNDLE_PRODUCT: ProductConfig = {
   description: 'Get 7 essential guides and digital e-books for seniors starting online today.',
   image: '/ZZZZ7.77_ (1) (2).png',
   priceLabel: '$7.77 Today',
-  priceId: process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE || '',
 };
 
 const PRODUCTS: Record<string, ProductConfig> = {
@@ -41,21 +40,18 @@ const PRODUCTS: Record<string, ProductConfig> = {
     description: 'Online implementation breakthroughs for seniors who want results now.',
     image: '/image/enough.png',
     priceLabel: '$9',
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH || '',
   },
   'implementation-masters-program': {
     title: 'Implementation Masters Program',
     description: 'Step-by-step framework to implement faster and build momentum online.',
     image: '/image/master.png',
     priceLabel: '$27',
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS || '',
   },
   'freelancer-detector-kit': {
     title: 'Freelancer Detector Kit',
     description: 'Avoid bad hires and protect your money using practical screening steps.',
     image: '/image/freelancer.png',
     priceLabel: '$17',
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT || '',
   },
   bundle: BUNDLE_PRODUCT,
   '7-ebooks-bundle': BUNDLE_PRODUCT,
@@ -69,7 +65,7 @@ function CheckoutContent() {
   const product = useMemo(() => PRODUCTS[productKey], [productKey]);
 
   const handleCheckout = async () => {
-    if (!product?.priceId) {
+    if (!product || ('priceId' in product && !product.priceId)) {
       alert(
         'Price ID not configured. Please check your .env.local and restart the dev server.'
       );
@@ -82,7 +78,7 @@ function CheckoutContent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          priceId: product.priceId,
+          ...(product.priceId ? { priceId: product.priceId } : {}),
           productKey,
         }),
       });
@@ -161,10 +157,10 @@ function CheckoutContent() {
             <button
               type="button"
               onClick={handleCheckout}
-              disabled={isLoading || !product.priceId}
+              disabled={isLoading || ('priceId' in product && !product.priceId)}
               className="w-full rounded-lg bg-purple-700 px-6 py-4 text-lg font-bold text-white transition-colors hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {!product.priceId
+              {'priceId' in product && !product.priceId
                 ? 'Price ID Not Configured'
                 : isLoading
                   ? 'Processing...'
