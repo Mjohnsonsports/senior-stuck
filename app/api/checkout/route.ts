@@ -20,7 +20,7 @@ const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
     process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS,
   'freelancer-detector-kit': () =>
     process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT,
-  bundle: () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
+  'bundle': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
   '7-ebooks-bundle': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_7_EBOOKS_BUNDLE,
   'newsletter-monthly': () => process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
   'newsletter-yearly': () => process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID,
