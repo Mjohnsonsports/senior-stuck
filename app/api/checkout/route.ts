@@ -14,6 +14,14 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: '2026-01-28.clover',
 });
 
+const ONE_TIME_PRODUCT_KEYS = new Set([
+  'enough-is-enough',
+  'implementation-masters-program',
+  'freelancer-detector-kit',
+  'bundle',
+  '7-ebooks-bundle',
+]);
+
 const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
   'enough-is-enough': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH,
   'implementation-masters-program': () =>
@@ -57,9 +65,18 @@ export async function POST(request: NextRequest) {
 
     const origin = request.headers.get('origin') || 'https://www.seniorsstuck.com';
 
+    const isOneTimeProduct = Boolean(productKey && ONE_TIME_PRODUCT_KEYS.has(productKey));
     let mode: Stripe.Checkout.SessionCreateParams.Mode = 'payment';
     try {
       const price = await stripe.prices.retrieve(priceId);
+      if (isOneTimeProduct && price.type === 'recurring') {
+        return NextResponse.json(
+          {
+            error: `Stripe price ${priceId} for "${productKey}" is configured as a recurring subscription instead of a one-time payment.`,
+          },
+          { status: 400 }
+        );
+      }
       mode = price.type === 'recurring' ? 'subscription' : 'payment';
     } catch (err) {
       console.warn('[checkout] Could not determine price type, fallback mode used');

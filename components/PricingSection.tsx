@@ -266,7 +266,7 @@ export default function PricingSection({
                   alt="Enough is Enough"
                   className="w-full h-44 object-cover rounded-lg border border-gray-300 shadow-md mb-4"
                 />
-                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">Enough is Enough - $9 Today</h4>
+                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">Enough is Enough - $9.00</h4>
                 <p className="text-sm text-gray-700 mb-6">
                   Purchase today and your order will be sent to your email later today - digital PDF.
                 </p>
@@ -289,7 +289,7 @@ export default function PricingSection({
                   alt="Implementation Masters Program"
                   className="w-full h-44 object-cover rounded-lg border border-gray-300 shadow-md mb-4"
                 />
-                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">Implementation Masters Program - $27 Today</h4>
+                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">Implementation Masters Program - $27.00</h4>
                 <p className="text-sm text-gray-700 mb-6">
                   Purchase today and your order will be sent to your email later today - digital PDF.
                 </p>
@@ -312,7 +312,7 @@ export default function PricingSection({
                   alt="Freelancer Detector Kit"
                   className="w-full h-44 object-cover rounded-lg border border-gray-300 shadow-md mb-4"
                 />
-                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">The Freelancer Detection Kit - $17 Today</h4>
+                <h4 className="mb-2 wrap-break-word px-0.5 text-lg font-bold text-black sm:text-xl">The Freelancer Detection Kit - $17.00</h4>
                 <p className="text-sm text-gray-700 mb-6">
                   Purchase today and your order will be sent to your email later today - digital PDF.
                 </p>

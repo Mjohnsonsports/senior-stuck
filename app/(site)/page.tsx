@@ -43,11 +43,18 @@ interface HeroOptInFormErrors {
 
 const INTRO_VIDEO_URL =
   '/Cracking%20the%20Code%20for%20Online%20Income_%20A%20Guide%20for%20Seniors.mp4';
+const BOOK_FUNNEL_URL = 'https://mjohnsonsports.systeme.io/my-laptop-legacy-11';
+const BOOK_CTA_LABEL = 'Click for Details - "My Laptop Legacy" - Book';
+const BOOK_CTA_CLASS =
+  'inline-flex items-center justify-center rounded-xl bg-yellow-400 px-7 py-4 text-center text-base font-extrabold text-purple-950 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-yellow-300 sm:px-10 sm:py-5 sm:text-lg';
+const HEADER_VIDEO_EMBED_URL =
+  'https://drive.google.com/file/d/16yD2Z9tGQHiM67XhNXfg9kQ-biCZg9_v/preview?autoplay=1';
 
 export default function Home() {
   const leadMagnetUrl = '/SeniorsStuckFREEGUIDE.pdf%20(2)%20(1).pdf';
   const leadOptMagnetUrl = '/Book New for Mark_merged.pdf';
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
+  const [isHeaderVideoModalOpen, setIsHeaderVideoModalOpen] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -82,6 +89,27 @@ export default function Home() {
   const [showMessageModal, setShowMessageModal] = useState<boolean>(false);
   const [messageModalContent, setMessageModalContent] = useState<{ title: string; message: string } | null>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    if (!isHeaderVideoModalOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsHeaderVideoModalOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isHeaderVideoModalOpen]);
 
   // Auto-hide success message after 2 seconds
   useEffect(() => {
@@ -566,85 +594,112 @@ export default function Home() {
         <MainNav />
 
         {/* Top Content Section */}
-        <div className="relative mt-28 bg-[#552078] px-4 py-10 text-white sm:py-14 lg:py-16">
-
-          {/* Top Right CTA Button */}
-          <a
-            href="https://mjohnsonsports.systeme.io/my-laptop-legacy-11"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute right-4 top-4 inline-flex items-center justify-center
-      rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-bold
-      text-purple-950 shadow-lg transition hover:bg-yellow-300
-      sm:right-8 sm:top-6 sm:px-6 sm:py-3"
-          >
-            Get My Book
-          </a>
-
+        <div className="relative mt-28 bg-[#552078] px-4 py-8 text-white sm:py-12 lg:py-14">
           <div className="container mx-auto max-w-7xl">
-
-            {/* Introduction */}
-            <div className="mx-auto mb-8 max-w-4xl text-center sm:mb-10">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-purple-200 sm:text-base">
-                Who Is Dr. Mark Johnson?
-              </p>
-
-              <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-                What Is Seniors Stuck?
-              </h1>
-
-              <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-purple-100 sm:text-lg lg:text-xl">
-                I help online entrepreneurs of all ages, especially
-                those 50+, get <strong className="text-white">UNSTUCK!</strong>
-                {" "}Get the MOJO of building your business.
-              </p>
-
-              <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-purple-100 sm:text-base lg:text-lg">
-                No more tech overwhelm, no YouTube gurus B.S.,
-                no endless courses, templates, or hours of videos.
-                Stop jumping from one guru to the next.
-                Let's use my 30+ years of building online
-                to bring clarity to your business!
-              </p>
-
-              <p className="mt-5 text-lg font-bold sm:text-xl">
-                Mark Johnson, PhD, Mentor, Author
-              </p>
-            </div>
-
-            {/* Main Image */}
-            <div className="mx-auto w-full max-w-4xl">
-              <Image
-                src="/header-center-img.png"
-                alt="Dr. Mark Johnson - Seniors Stuck"
-                width={1200}
-                height={800}
-                sizes="(max-width: 768px) 95vw, 900px"
-                className="mx-auto h-auto w-full rounded-2xl object-contain shadow-2xl"
-                priority
-              />
-            </div>
-
-            {/* Book CTA - Correct Funnel URL */}
-            <div className="mt-8 text-center sm:mt-10">
+            {/* Upper-Right CTA Button */}
+            <div className="mb-6 flex justify-end sm:mb-8">
               <a
-                href="https://mjohnsonsports.systeme.io/my-laptop-legacy-11"
+                href={BOOK_FUNNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-xl
-          bg-yellow-400 px-7 py-4 text-base font-extrabold
-          text-purple-950 shadow-lg transition-all duration-300
-          hover:scale-105 hover:bg-yellow-300
-          sm:px-10 sm:py-5 sm:text-lg"
+                className={BOOK_CTA_CLASS}
               >
-                Click for details - "My Laptop Legacy" Book
+                {BOOK_CTA_LABEL}
               </a>
             </div>
 
+            {/* Book Thumbnail with Left-Corner Video */}
+            <div className="relative mx-auto w-full max-w-4xl">
+              <Image
+                src="/header-center-img.png"
+                alt="Dr. Mark Johnson - My Laptop Legacy Book"
+                width={1080}
+                height={1080}
+                sizes="(max-width: 768px) 95vw, 900px"
+                className="block h-auto w-full rounded-2xl object-contain shadow-2xl"
+                priority
+              />
+
+              {/* Video trigger positioned in the top-left blank area of the book graphic */}
+              <div className="absolute left-[1.5%] top-[3.5%] z-10 aspect-video w-[27.5%] overflow-hidden rounded-lg border-2 border-yellow-400/80 bg-[#1a0b2e] shadow-xl sm:rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => setIsHeaderVideoModalOpen(true)}
+                  aria-label="Play Dr. Mark Johnson video in popup"
+                  className="group flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 bg-linear-to-br from-[#2d114d] via-[#1b0933] to-black p-2 text-white transition hover:from-[#3a1663] hover:to-[#120624]"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-400 text-purple-950 shadow-md transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="ml-0.5 h-4 w-4 fill-current sm:h-6 sm:w-6"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span className="hidden text-xs font-bold tracking-wide text-amber-200 sm:inline">
+                    Watch Video
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom Book CTA */}
+            <div className="mt-8 text-center sm:mt-10">
+              <a
+                href={BOOK_FUNNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={BOOK_CTA_CLASS}
+              >
+                {BOOK_CTA_LABEL}
+              </a>
+            </div>
           </div>
         </div>
       </header>
 
+
+      {isHeaderVideoModalOpen && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setIsHeaderVideoModalOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="header-video-modal-title"
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border-2 border-yellow-400/70 bg-[#1a0b2e] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 sm:px-6">
+              <h2
+                id="header-video-modal-title"
+                className="text-base font-bold text-white sm:text-lg"
+              >
+                Dr. Mark Johnson — Video Message
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsHeaderVideoModalOpen(false)}
+                aria-label="Close video popup"
+                className="cursor-pointer rounded-full bg-white/10 px-3 py-1 text-2xl font-bold leading-none text-white transition hover:bg-white/20"
+              >
+                &times;
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src={HEADER_VIDEO_EMBED_URL}
+                title="Dr. Mark Johnson Video"
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {isBookModalOpen && (
         <div

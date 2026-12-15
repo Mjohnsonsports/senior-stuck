@@ -32,26 +32,26 @@ const PRODUCTS: Record<string, ProductConfig> = {
     title: 'Enough Is Enough',
     description: 'Online implementation breakthroughs for seniors who want results now.',
     image: '/image/enough.png',
-    priceLabel: '$9',
+    priceLabel: '$9.00',
   },
   'implementation-masters-program': {
     title: 'Implementation Masters Program',
     description: 'Step-by-step framework to implement faster and build momentum online.',
     image: '/image/master.png',
-    priceLabel: '$27',
+    priceLabel: '$27.00',
   },
   'freelancer-detector-kit': {
     title: 'Freelancer Detector Kit',
     description: 'Avoid bad hires and protect your money using practical screening steps.',
     image: '/image/freelancer.png',
-    priceLabel: '$17',
+    priceLabel: '$17.00',
   },
   // Supports both ?product=bundle and ?product=7-ebooks-bundle (aliased below)
   'bundle': {
     title: '7 EBooks Bundle',
     description: 'Get 7 essential guides and digital e-books for seniors starting online today.',
     image: '/ZZZZ7.77_ (1) (2).png',
-    priceLabel: '$7.77 Today',
+    priceLabel: '$7.77',
   },
 };
 
@@ -154,7 +154,11 @@ function CheckoutContent() {
             </p>
 
             <div className="border border-gray-200 rounded-xl p-4 mb-6 bg-gray-50">
-              <p className="text-sm text-gray-600 mb-1">Today&apos;s Price</p>
+              <p className="text-sm text-gray-600 mb-1">
+                {resolvedProductKey === 'newsletter-monthly'
+                  ? "Today's Price (Monthly Subscription)"
+                  : "Today's Price (One-Time Payment)"}
+              </p>
               <p className="text-2xl sm:text-3xl font-bold text-black">
                 {product.priceLabel}
               </p>

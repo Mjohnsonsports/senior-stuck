@@ -807,7 +807,7 @@ export default function EnoughIsEnoughPage() {
               </strong>
             </p>
 
-            <p className="lead-text">Your investment today: Just $37</p>
+            <p className="lead-text">Your investment today: Just $9.00 (one-time payment)</p>
 
             <p className="body-text">
               That&apos;s less than what most gurus charge for a single module of theory
