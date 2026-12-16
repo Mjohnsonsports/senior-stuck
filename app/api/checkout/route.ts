@@ -23,13 +23,13 @@ const ONE_TIME_PRODUCT_KEYS = new Set([
 ]);
 
 const PRODUCT_PRICE_ENV_MAP: Record<string, () => string | undefined> = {
-  'enough-is-enough': () => process.env.NEXT_PUBLIC_STRIPE_PRODUCT_ENOUGH_IS_ENOUGH,
+  'enough-is-enough': () => 'price_1UnBCqRj6pma056ak0IXCmk1',
   'implementation-masters-program': () =>
-    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_IMPLEMENTATION_MASTERS,
+    'price_1UnB0pRj6pma056aBXsmAzcg',
   'freelancer-detector-kit': () =>
-    process.env.NEXT_PUBLIC_STRIPE_PRODUCT_FREELANCER_DETECTOR_KIT,
-  'bundle': () => 'price_1UlTAvRj6pma056aom9ZrAvw',
-  '7-ebooks-bundle': () => 'price_1UlTAvRj6pma056aom9ZrAvw',
+    'price_1UnBFDRj6pma056aLKys0l0p',
+  'bundle': () => 'price_1UnBH7Rj6pma056aZtPI4Arg',
+  '7-ebooks-bundle': () => 'price_1UnBH7Rj6pma056aZtPI4Arg',
   'newsletter-monthly': () => process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID,
   'newsletter-yearly': () => process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID,
 };

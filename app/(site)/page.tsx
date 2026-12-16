@@ -620,27 +620,41 @@ export default function Home() {
                 priority
               />
 
-              {/* Video trigger positioned in the top-left blank area of the book graphic */}
-              <div className="absolute left-[1.5%] top-[3.5%] z-10 aspect-video w-[27.5%] overflow-hidden rounded-lg border-2 border-yellow-400/80 bg-[#1a0b2e] shadow-xl sm:rounded-xl">
-                <button
-                  type="button"
-                  onClick={() => setIsHeaderVideoModalOpen(true)}
-                  aria-label="Play Dr. Mark Johnson video in popup"
-                  className="group flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 bg-linear-to-br from-[#2d114d] via-[#1b0933] to-black p-2 text-white transition hover:from-[#3a1663] hover:to-[#120624]"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-400 text-purple-950 shadow-md transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="ml-0.5 h-4 w-4 fill-current sm:h-6 sm:w-6"
-                      aria-hidden="true"
-                    >
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                  <span className="hidden text-xs font-bold tracking-wide text-amber-200 sm:inline">
-                    Watch Video
-                  </span>
-                </button>
+              {/* Video trigger and promo image positioned in the top-left blank area above Chapter 1 */}
+              <div className="absolute left-[1.2%] top-[1.2%] z-10 flex w-[24.5%] flex-col gap-1 sm:gap-1.5">
+                <div className="aspect-video w-full overflow-hidden rounded-lg border-2 border-yellow-400/80 bg-[#1a0b2e] shadow-xl sm:rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setIsHeaderVideoModalOpen(true)}
+                    aria-label="Play Dr. Mark Johnson video in popup"
+                    className="group flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 bg-linear-to-br from-[#2d114d] via-[#1b0933] to-black p-1.5 text-center text-white transition hover:from-[#3a1663] hover:to-[#120624]"
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-purple-950 shadow-md transition-transform group-hover:scale-110 sm:h-10 sm:w-10">
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-5 sm:w-5"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                    <span className="hidden text-[10px] font-bold leading-tight tracking-wide text-amber-200 sm:inline md:text-xs">
+                      Click to view &quot;My Laptop Legacy&quot; Video
+                    </span>
+                  </button>
+                </div>
+
+                <div className="w-full overflow-hidden rounded-lg border border-yellow-400/70 shadow-lg sm:rounded-xl">
+                  <Image
+                    src="/my-laptop-legacy-promo.jpg"
+                    alt="Finally - A Book with step-by-step instructions on how to build an online business! My Laptop Legacy"
+                    width={1024}
+                    height={571}
+                    sizes="(max-width: 768px) 25vw, 225px"
+                    className="block h-auto w-full object-cover"
+                    priority
+                  />
+                </div>
               </div>
             </div>
 
